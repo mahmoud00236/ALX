@@ -1,0 +1,488 @@
+/* ======================
+   Reset + متغيّرات عامة
+   ====================== */
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+  --maxw:1200px;
+  --gap:25px;
+  --badge-bg:#e8b14a;
+  --text:#ffffff;
+  --purple:#5a314f;       /* لون البنفسجي المستخدم */
+  --footer-bg:#6e3750;
+  --card-radius:6px;
+  --transition:200ms;
+  --container-pad:20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* تقليل الحركة لمن يفضّل ذلك */
+@media (prefers-reduced-motion: reduce){
+  :root{ --transition:0ms; }
+}
+
+/* ========= Base ========= */
+body{
+  font-family:var(--font, 'Montserrat'), sans-serif;
+  background:#fafafa;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+}
+
+/* ================= Header ================= */
+/* ملاحظة: تستخدم direction: ltr داخل الهيدر للحفاظ على ترتيب الشعار والقائمة في صفحة RTL */
+.site-header{
+  background:#fff;
+  border-bottom:1px solid #eee;
+}
+.site-header .container{
+  direction: ltr;
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:18px var(--container-pad);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.logo{ text-decoration:none; color:inherit; }
+.logo-primary{
+  font-family:'Playfair Display', serif;
+  font-size:30px;
+  color: #ff0000;
+  font-weight:400;
+  white-space:nowrap;
+}
+
+/* Navigation */
+.main-nav ul{
+  list-style:none;
+  display:flex;
+  gap:28px;
+  align-items:center;
+  margin:0;
+  padding:0;
+  direction: ltr;
+}
+.main-nav a{
+  position: relative;
+  padding:8px 12px;
+  font-weight:600;
+  color:#000000;
+  border-radius:8px;
+  text-decoration:none;
+
+  border:1px solid #e20505;
+  background:transparent;
+  overflow:hidden;
+
+  transition:all .25s ease-in;
+}
+
+/* Hover */
+.main-nav a:hover{
+  background:#000000;
+  color:#ff0000;
+  box-shadow:0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* اللمعة */
+.main-nav a::before{
+  content:'';
+  position:absolute;
+  top:7%;
+  left:-30%;
+  width:20%;
+  height:86%;
+  background:#fff;
+  opacity:0;
+  transform:skewX(-20deg);
+  box-shadow:0 0 40px 20px #fff;
+}
+
+/* تشغيل الأنيميشن */
+.main-nav a:hover::before{
+  animation:shine .5s linear;
+}
+
+@keyframes shine{
+  from{
+    opacity:0;
+    left:-30%;
+  }
+  50%{
+    opacity:1;
+  }
+  to{
+    opacity:0;
+    left:130%;
+  }
+}
+
+.main-nav a:hover,
+.main-nav a:focus{ opacity:0.85; outline:none; box-shadow:0 0 0 3px rgba(90,49,79,0.08); border-radius:6px; }
+
+/* ========= Layout / Cards ========= */
+.wrapper{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:24px var(--container-pad) 80px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:var(--gap);
+  align-items:start;
+}
+
+/* Card image container */
+.card{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  border-radius:var(--card-radius);
+  overflow:visible;
+  transition: transform var(--transition) ease, box-shadow var(--transition) ease;
+}
+.card-link{ display:block; color:inherit; text-decoration:none; border-radius:inherit; overflow:hidden; }
+.card figure{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--card-radius);
+  background:#fff;
+  margin:0;
+  aspect-ratio: 16 / 11;
+}
+.card img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition: transform calc(var(--transition) * 2) ease;
+}
+.card:hover,
+.card:focus-within{ transform:translateY(-6px); box-shadow:0 18px 36px rgba(12,17,24,0.06); }
+.card:hover img,
+.card:focus-within img{ transform:scale(1.04); }
+
+/* ========= Badge (clickable) ========= */
+.badge{
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--badge-bg);
+  color:#fff;
+  padding:8px 18px;
+  font-weight:700;
+  border-radius:4px;
+  font-family:'Playfair Display', serif;
+  letter-spacing:1.6px;
+}
+.badge a{
+  color:inherit;
+  text-decoration:none;
+  display:block;
+}
+.badge a:focus{ box-shadow:0 0 0 3px rgba(232,177,74,0.18); border-radius:4px; outline:none; }
+
+/* Text below image */
+.card-text{
+  text-align:center;
+  margin-top:4px;
+  font-size:15px;
+  color:#f2efef;
+  line-height:1.6;
+  font-weight:500;
+  padding:0 8px;
+}
+
+/* ========= Titles, ingredients, steps ========= */
+.title-wrap{ text-align:center; padding:18px 0 8px; }
+.page-title{ font-size:28px; font-weight:700; color:var(--text); line-height:1.2; }
+
+/* العنوان الذي يليه خط */
+.title {
+  text-align:center;
+  font-size:28px;
+  font-weight:700;
+  margin-top:40px;
+  margin-bottom:8px;
+}
+.title-line {
+  width:100%;
+  max-width:900px;
+  height:4px;
+  background:#ffffff;
+  margin:0 auto 20px;
+}
+
+/* المقادير والخطوات */
+.ingredients{ list-style:none; padding:0 20px; font-size:18px; line-height:1.8; margin-bottom:20px; }
+.ingredients li{ margin-bottom:6px; }
+.steps{ padding:0 20px; font-size:18px; line-height:1.8; margin-bottom:40px; }
+.steps li{ margin-bottom:12px; }
+
+/* ========= Footer ========= */
+.signup-footer{
+  background: rgba(0,0,0,0.55);
+  padding:30px var(--container-pad);
+  color:#fff;
+}
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+
+/* أيقونات التواصل الدائرية */
+.icons{ display:flex; gap:12px; align-items:center; }
+.icon{
+  width:48px;
+  height:48px;
+  background:#fff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  overflow:hidden;
+  transition: transform var(--transition) ease, opacity var(--transition) ease;
+}
+.icon:hover,
+.icon:focus{ transform:translateY(-4px); opacity:0.9; outline:none; box-shadow:0 0 0 4px rgba(90,49,79,0.08); }
+.social-letter{
+  font-family:Arial, sans-serif;
+  font-weight:700;
+  font-size:22px;
+  color:var(--purple);
+}
+
+/* Accessibility helper: focus visible */
+a:focus{ box-shadow:0 0 0 3px rgba(91,52,80,0.12); border-radius:6px; }
+
+/* ========= Responsive ========= */
+@media (max-width:1000px){
+  .cards{ grid-template-columns:repeat(2, 1fr); }
+  .card img{ height:300px; object-fit:cover; }
+}
+@media (max-width:640px){
+  .site-header .container{ padding:14px; }
+  .logo-primary{ font-size:20px; }
+  .page-title{ font-size:20px; padding:10px 16px; }
+  .cards{ grid-template-columns:1fr; gap:18px; }
+  .card img{ height:240px; }
+  .badge{ bottom:10px; padding:7px 14px; letter-spacing:1.2px; }
+  .title{ font-size:22px; }
+}
+body {
+  background-image: url("../images/oo3.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+
+
+
+/* تقسيم الفوتر اتنين */
+.contacts-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* كل صندوق تواصل */
+.contact-box{
+  background: rgba(0,0,0,0.55);
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  color: #fff;
+}
+
+/* العنوان */
+.contact-box h3{
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* الرقم */
+.contact-box .phone{
+  font-size: 16px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+/* الروابط */
+.contact-box .links{
+  color: #ffffff;
+  font-size: 14px;
+}
+
+/* Links inside footer */
+.signup-footer a {
+  color: #ffffff;          /* غير اللون اللي تحبه */
+  text-decoration: none;   /* يشيل الخط */
+  font-weight: 600;
+}
+
+/* Hover effect */
+.signup-footer a:hover {
+  color: #6d1a5c;          /* لون عند المرور */
+  text-decoration: underline;
+}
+
+/* Optional: visited links */
+.signup-footer a:hover {
+  color: #ff0000;
+}
+
+.ingredients{
+  list-style: decimal;
+  list-style-position: inside;
+  direction: rtl;
+  padding: 0;
+  margin-top: 20px;
+  display: none;
+}
+
+.ingredients li{
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+/* لما العنصر يظهر */
+.ingredients li.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+/*الزارا  المقادير*/
+/* زر المقادير */
+#ingredientsBtn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+ background: linear-gradient(150deg, #a82626, #000000);
+  color: #fff;
+
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow: 0 10px 25px rgba(133,76,114,0.35);
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              background 0.2s ease;
+}
+
+/* Hover */
+#ingredientsBtn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(133,76,114,0.45);
+}
+
+/* Active (وقت الضغط) */
+#ingredientsBtn:active{
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(133,76,114,0.35);
+}
+
+/* Focus (للإتاحة Accessibility) */
+#ingredientsBtn:focus-visible{
+  outline: 3px solid rgba(227,176,75,0.8);
+  outline-offset: 3px;
+}
+
+/*الطريقة*/
+.steps{
+  list-style: decimal;
+  list-style-position: inside;
+  direction: rtl;
+  padding: 0;
+  margin-top: 20px;
+  display: none;
+}
+
+.steps li{
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+/* لما العنصر يظهر */
+.steps li.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+/* الحالة المضغوطة (داخل وثابتة) */
+button.active {
+  box-shadow:
+    0 4px 3px 1px #FCFCFC,
+    0 6px 8px #D6D7D9,
+    0 -4px 4px #CECFD1,
+    0 -6px 4px #FEFEFE,
+    inset 0 0 5px 3px #999,
+    inset 0 0 30px #aaa;
+}
+
+/*شكل الزارار المقادير*/
+/* زر المقادير */
+#stepsBtn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+ background: linear-gradient(150deg, #a82626, #000000);
+  color: #fff;
+
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow: 0 10px 25px rgba(133,76,114,0.35);
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              background 0.2s ease;
+}
+
+/* Hover */
+#stepsBtn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(133,76,114,0.45);
+}
+
+/* Active (وقت الضغط) */
+#stepsBtn:active{
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(133,76,114,0.35);
+}
+
+/* Focus (للإتاحة Accessibility) */
+#stepsBtn:focus-visible{
+  outline: 3px solid rgba(227,176,75,0.8);
+  outline-offset: 3px;
+}

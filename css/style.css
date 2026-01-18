@@ -1,0 +1,352 @@
+/* Reset */
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+  --maxw:1200px;
+  --gap:24px;
+  --purple:#5f3553;   /* اللون البنفسجي للنصوص داخل الدائرة */
+  --badge-bg:#e8b14a;
+  --text:#111;
+  --footer-bg:#6e3750;
+  --card-radius:10px;
+  --transition:.25s;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body{
+  background:#fafafa;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+/* -------- HEADER -------- */
+.site-header{
+  background:#fff;
+  border-bottom:1px solid #eee;
+}
+.site-header .container{
+  direction:ltr; /* يحافظ على ترتيب الشعار والقائمة كما تريد */
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.logo{ text-decoration:none; color:inherit; }
+.logo-primary{
+  font-family:'Playfair Display', serif;
+  font-size:24px;
+  color:#ff0000;
+  font-weight:400;
+}
+.title{
+  text-align:center;
+  font-size:32px;
+  font-weight:700;
+  padding-bottom:10px;       /* مسافة بين النص والخط */
+  border-bottom:4px solid #ffffff; /* الخط */
+  width:fit-content;
+  margin:0 auto;             /* يخليه في النص */
+}
+
+/* Navigation */
+.main-nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+  align-items:center;
+  margin:0;
+  padding:0;
+  direction:ltr;
+}
+.main-nav a{
+  position: relative;
+  padding:8px 12px;
+  font-weight:600;
+  color:#000000;
+  border-radius:8px;
+  text-decoration:none;
+
+  border:1px solid #e20505;
+  background:transparent;
+  overflow:hidden;
+
+  transition:all .25s ease-in;
+}
+
+/* Hover */
+.main-nav a:hover{
+  background:#000000;
+  color:#ff0000;
+  box-shadow:0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* اللمعة */
+.main-nav a::before{
+  content:'';
+  position:absolute;
+  top:7%;
+  left:-30%;
+  width:20%;
+  height:86%;
+  background:#fff;
+  opacity:0;
+  transform:skewX(-20deg);
+  box-shadow:0 0 40px 20px #fff;
+}
+
+/* تشغيل الأنيميشن */
+.main-nav a:hover::before{
+  animation:shine .5s linear;
+}
+
+@keyframes shine{
+  from{
+    opacity:0;
+    left:-30%;
+  }
+  50%{
+    opacity:1;
+  }
+  to{
+    opacity:0;
+    left:130%;
+  }
+}
+
+.main-nav .cta{
+  background:#ffffff;
+  color:#100c0c;
+  padding:6px 12px;
+  border-radius:8px;
+}
+
+/* ======== NEW CARDS STYLE LIKE THE IMAGE ======== */
+
+.cards{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr); /* 3 كروت في الصف */
+  gap:26px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+
+.card{
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,0.08);
+  transition:.25s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 14px 32px rgba(0,0,0,0.15);
+}
+
+.card-figure{
+  position:relative;
+  width:100%;
+  height:220px;
+  overflow:hidden;
+}
+
+.card-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* badge */
+.card-badge{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:#e8b14a;
+  color:#000;
+  padding:6px 14px;
+  border-radius:20px;
+  font-weight:700;
+  font-size:14px;
+}
+
+/* text area */
+.card-body{
+  padding:18px 16px 22px;
+  text-align:right;
+  direction:rtl;
+}
+
+.card-title{
+  font-size:22px;
+  font-family:'Playfair Display', serif;
+  font-weight:700;
+  margin-bottom:6px;
+  color:#46263c; /* بنفسجي غامق قريب من الموجود */
+}
+
+.card-text{
+  font-size:16px;
+  color:#555;
+  line-height:1.6;
+}
+
+.signup-footer{
+  background: rgba(0,0,0,.25);
+  padding:28px 18px;
+  color:#fff;
+}
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* contact */
+.contact h3{ margin-bottom:6px; font-size:18px; }
+.phone{ color:#f3e6f0; }
+
+/* icons */
+.icons{ display:flex; gap:12px; align-items:center; }
+.icon{
+  width:48px;
+  height:48px;
+  background:#fff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  overflow:hidden;
+  transition: transform .18s ease, opacity .18s ease;
+}
+.icon:hover{ transform:translateY(-4px); opacity:0.9; }
+
+/* الحرف داخل الدائرة */
+.social-letter{
+  font-weight:700;
+  color:var(--purple);
+  font-size:20px;
+  display:inline-block;
+  line-height:1;
+}
+
+/* Responsive */
+@media (max-width:1000px){
+  .card-image{ height:300px; object-fit:cover; }
+}
+@media (max-width:640px){
+  .logo-primary{ font-size:20px; }
+  .card-title{ font-size:16px; padding:6px 12px; }
+  .card-badge{ padding:6px 10px; font-size:12px; }
+  .card-image{ height:220px; }
+  .wrap{ padding:8px 0; }
+}
+body {
+  background-image: url("../images/oo3.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* اختياري */
+  background-repeat: no-repeat;
+}
+
+
+
+
+/* تقسيم الفوتر اتنين */
+.contacts-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* كل صندوق تواصل */
+.contact-box{
+  background: rgba(0,0,0,0.55);
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  color: #fff;
+}
+
+/* العنوان */
+.contact-box h3{
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* الرقم */
+.contact-box .phone{
+  font-size: 16px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+/* الروابط */
+.contact-box .links{
+  color: #ffffff;
+  font-size: 14px;
+}
+
+/* Links inside footer */
+.signup-footer a {
+  color: #ffffff;          /* غير اللون اللي تحبه */
+  text-decoration: none;   /* يشيل الخط */
+  font-weight: 600;
+}
+
+/* Hover effect */
+.signup-footer a:hover {
+  color: #6d1a5c;          /* لون عند المرور */
+  text-decoration: underline;
+}
+
+/* Optional: visited links */
+.signup-footer a:hover {
+  color: #6d1a5c;
+}
+
+/*الحركة*/
+/* الكارت قبل ما يظهر */
+.card{
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+/* لما يظهر */
+.card.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+/*الكارت يبقي مميز*/
+.card{
+  transition: transform 0.15s ease,
+              box-shadow 0.15s ease,
+              opacity 0.15s ease;
+}
+
+/* الكارت اللي الماوس عليه */
+.card:hover{
+  transform: scale(1.06);
+  box-shadow: 0 18px 35px rgba(0,0,0,.25);
+  opacity: 1;
+  z-index: 3;
+}
+
+/* باقي الكروت */
+.grid-cards:hover .card:not(:hover){
+  opacity: .55;
+  transform: scale(.96);
+}

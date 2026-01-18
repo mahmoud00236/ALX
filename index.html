@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>وصفات — الصفحة الرئيسية</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container container">
+      <!-- يمين بصريًا: القوائم -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="1.html">الرئيسية</a></li>
+          <li><a href="Home.html">وصفات</a></li>
+          <li><a href="Owner.html">المالك</a></li>
+          <li><a href="index.html" class="cta">START HERE</a></li>
+        </ul>
+      </nav>
+
+      <!-- الشعار في المنتصف -->
+      <a class="logo-center" href="index.html" aria-label="الصفحة الرئيسية">
+      </a>
+
+      <!-- يسار: CTA + هامبرجر للموبايل -->
+      <div class="left-actions">
+         <span class="logo-primary">AlX</span>
+        <button class="hamburger" id="hambtn" aria-label="قائمة">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- قائمة الموبايل -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="Home.html">وصفات</a></li>
+        <li><a href="Owner.html">المالك</a></li>
+      </ul>
+    </div>
+</header>
+
+  <!-- HERO كبير -->
+  <section class="hero">
+    <div class="hero-inner container">
+      <div class="hero-content">
+        <h1 class="hero-title">وصفات تلائم لمّتك — عائلية، صحاب، ويومية</h1>
+        <p class="hero-lead">هنا تلاقي مجموعات وصفات مناسبة لكل مناسبة: لمّة العيلة، قعدة الصحاب، أو فطار رمضان. اضغط على أي مجموعة لتنتقل لقائمة الوصفات الخاصة بها.</p>
+        <div class="hero-actions">
+          <a href="Home.html" class="btn btn-primary">استعرض كل الوصفات</a>
+         <a href="Owner.html" class="btn btn-outline btn-fire">تعرف على المالك</a>
+        </div>
+      </div>
+<!--الصور المتحركة-->
+   <section class="category-slider">
+  <div class="slider-track">
+
+    <div class="category-card active">
+      <img src="images/ii.jpg" alt="أحلى فطار">
+      <h3>أحلى فطار</h3>
+    </div>
+
+    <div class="category-card">
+      <img src="images/kk.webp" alt="أحلى غداء">
+      <h3>أحلى غداء</h3>
+    </div>
+
+    <div class="category-card">
+      <img src="images/mm.jpg" alt="أحلى حلويات">
+      <h3>أحلى حلويات</h3>
+    </div>
+
+    <div class="category-card">
+      <img src="images/ms.jpg" alt="أحلى مشروبات">
+      <h3>أحلى مشروبات</h3>
+    </div>
+
+  </div>
+</section>
+    </div>
+  </section>
+
+  <!-- Grid بطاقات مودرن -->
+  <main class="container">
+    <section class="grid-section">
+      <h2 class="section-title">مجموعاتنا</h2>
+
+      <div class="grid-cards">
+        <!-- بطاقة: لمّة العيلة -->
+        <article class="card">
+          <a class="card-link" href="Home.html">
+            <figure class="card-figure">
+              <img class="card-image"
+                   src="images/lm.jpeg"
+                   alt="لمّة العيلة"
+                   width="1200" height="900"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='العيله';">
+              <div class="card-overlay">
+                <div class="card-badge">عيلة</div>
+              </div>
+            </figure>
+
+            <div class="card-body">
+              <h3 class="card-title">لمّة العيلة</h3>
+              <p class="card-text">أكلات تقيلة ومشاركات السفرة: محاشي، فتة، كبسة — وصفات تناسب الأجواء العائلية.</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- بطاقة: قعدة الصحاب -->
+        <article class="card">
+          <a class="card-link" href="Home.html">
+            <figure class="card-figure">
+              <img class="card-image"
+                   src="images/sh.jpg"
+                   alt="قعدة الصحاب"
+                   width="1200" height="900"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='قعدة صحاب';">
+              <div class="card-overlay">
+                <div class="card-badge">صحاب</div>
+              </div>
+            </figure>
+
+            <div class="card-body">
+              <h3 class="card-title">قعدة الصحاب</h3>
+              <p class="card-text">سناكس، مقبلات، أكلات سهلة للخروجات وقعدات الصحاب.</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- بطاقة: مناسبات ورمضان -->
+        <article class="card">
+          <a class="card-link" href="Home.html">
+            <figure class="card-figure">
+              <img class="card-image"
+                   src="images/rm.jpg"
+                   alt="قعدة رمضان ومناسبات"
+                   width="1200" height="900"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='قعدة رمضان '" >
+              <div class="card-overlay">
+                <div class="card-badge">رمضان & مناسبات</div>
+              </div>
+            </figure>
+
+            <div class="card-body">
+              <h3 class="card-title">قعدة رمضان ومناسبات</h3>
+              <p class="card-text">وصفات فطار وسحور ومأكولات للمناسبات الكبيرة — وصفات تقليدية ومحبوبة.</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- بطاقة: يومية سريعة -->
+        <article class="card">
+          <a class="card-link" href="Home.html">
+            <figure class="card-figure">
+              <img class="card-image"
+                   src="images/sp.jpeg"
+                   alt="وجبات يومية"
+                   width="1200" height="900"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='وجبات سريعة '">
+              <div class="card-overlay">
+                <div class="card-badge">يومي</div>
+              </div>
+            </figure>
+
+            <div class="card-body">
+              <h3 class="card-title">وصفات يومية سريعة</h3>
+              <p class="card-text">وجبات خفيفة وسهلة للتحضير على السريع — فطار، غداء، وعشاء سريع.</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- بطاقة: أحلى مشروبات -->
+<article class="card">
+  <a class="card-link" href="Refreshing drinks.html">
+    <figure class="card-figure">
+      <img class="card-image"
+           src="images/www.png"
+           alt="أحلى مشروبات"
+           loading="lazy">
+      <div class="card-overlay">
+        <div class="card-badge">مشروبات</div>
+      </div>
+    </figure>
+    <div class="card-body">
+      <h3 class="card-title">أحلى مشروبات</h3>
+      <p class="card-text">عصائر، سموذي، ومشروبات ساخنة وباردة تناسب كل الأوقات.</p>
+    </div>
+  </a>
+</article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Spacer (demo) -->
+  <div style="height:40px"></div>
+
+<footer class="signup-footer" role="contentinfo">
+  <div class="wrap contacts-grid">
+
+    <div class="contact-box">
+      <h3>للتواصل مع محمود نسيم</h3>
+      <p class="phone">
+        <a href="tel:+201272839935">tel: 01272839935</a>
+      </p>
+      <div class="links">
+        <a href="https://wa.me/qr/CG5RJ5ACALHLL1" target="_blank" rel="noopener">WhatsApp</a> |
+        <a href="https://www.facebook.com/mahmoud.nasseem.5" target="_blank" rel="noopener">Facebook</a> |
+        <a href="https://www.instagram.com/mahmoudnasiem" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <h3>للتواصل مع محمود رمضان</h3>
+      <p class="phone">
+        <a href="tel:+201273009682">tel: 01273009682</a>
+      </p>
+      <div class="links">
+        <a href="https://wa.me/qr/EOC4464VAAXDH1" target="_blank" rel="noopener">WhatsApp</a> |
+        <a href="https://www.facebook.com/mahmoud.ahmed.588601" target="_blank" rel="noopener">Facebook</a> |
+        <a href="https://www.instagram.com/mahmoud_alkatts1/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+<script src="js/index.js"></script>
+</html>
