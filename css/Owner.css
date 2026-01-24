@@ -227,7 +227,7 @@ body{
   font-family: 'Cairo', sans-serif;
 
   /* صورة + تعتيم خفيف */
-  background:url("kkkk.jpeg");
+  background:url("../images/kkkk.jpeg");
 
   background-size: cover;
   background-position: center;
@@ -235,3 +235,4 @@ body{
 
   color: #ffffff;
 }
+
